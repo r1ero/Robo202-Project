@@ -1,0 +1,384 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+    <world name="robo_world">
+        
+        <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+        <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+        <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+        
+        <light type="directional" name="sun">
+            <cast_shadows>true</cast_shadows>
+            <pose>0 0 10 0 0 0</pose>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+            <attenuation>
+                <range>1000</range>
+                <constant>0.9</constant>
+                <linear>0.01</linear>
+                <quadratic>0.001</quadratic>
+            </attenuation>
+            <direction>-0.5 0.1 -0.9</direction>
+        </light>
+
+        <model name="ground_plane">
+            <static>true</static>
+            <link name="link">
+                <collision name="collision">
+                    <geometry>
+                        <plane><normal>0 0 1</normal><size>30 30</size></plane>
+                    </geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry>
+                        <plane><normal>0 0 1</normal><size>30 30</size></plane>
+                    </geometry>
+                    <material>
+                        <ambient>0.8 0.8 0.8 1</ambient>
+                        <diffuse>0.8 0.8 0.8 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+    
+        <model name="W1">
+            <static>true</static>
+            <pose>2 -1 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>6.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>6.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W2">
+            <static>true</static>
+            <pose>-1 0 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W3">
+            <static>true</static>
+            <pose>0 1 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+        
+        <model name="W4">
+            <static>true</static>
+            <pose>1 2 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W5">
+            <static>true</static>
+            <pose>2 3 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W6">
+            <static>true</static>
+            <pose>3 4 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W7">
+            <static>true</static>
+            <pose>2 5 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W8">
+            <static>true</static>
+            <pose>1 6 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W9">
+            <static>true</static>
+            <pose>0 7 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W10">
+            <static>true</static>
+            <pose>-1 8 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W11">
+            <static>true</static>
+            <pose>2 9 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>6.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>6.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W12">
+            <static>true</static>
+            <pose>5 8 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W13">
+            <static>true</static>
+            <pose>06 7 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W14">
+            <static>true</static>
+            <pose>7 6 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W15">
+            <static>true</static>
+            <pose>6 5 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W16">
+            <static>true</static>
+            <pose>5 4 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W17">
+            <static>true</static>
+            <pose>6 3 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W18">
+            <static>true</static>
+            <pose>7 2 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W19">
+            <static>true</static>
+            <pose>6 1 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>2.1 0.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+        <model name="W20">
+            <static>true</static>
+            <pose>5 0 0.5 0 0 0</pose>
+            <link name="link">
+                <collision name="collision">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                </collision>
+                <visual name="visual">
+                    <geometry><box><size>0.1 2.1 1.0</size></box></geometry>
+                    <material>
+                        <ambient>0.7 0.2 0.5 1</ambient>
+                        <diffuse>0.7 0.2 0.5 1</diffuse>
+                    </material>
+                </visual>
+            </link>
+        </model>
+
+    </world>
+</sdf>
