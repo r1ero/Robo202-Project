@@ -35,13 +35,16 @@ def nearest_valid_distance(laser_scan):
 
 #reads orientation data and calculates a heading angle
 def get_yaw_from_quaternion(orientation):
-    #copy the quanternion four values into shorter variable names
+    #read the quanternion four values from the /odom orientation
     x = orientation.x
     y = orientation.y
     z = orientation.z
-    w = orientation.within
+    w = orientation.w
 
-    ...
+    #convert the quaternion orientation values into yaw (heading)
+    sin_yaw = 2.0 * (w*z + x*y)
+    cos_yaw = 1.0 - 2.0 * (y*y + z*z)
+    yaw = math.atan2(sin_yaw, cos_yaw)
 
 
 
@@ -58,13 +61,28 @@ class PrintValueNode(Node):
 
         #connect each topic to a callback
         self.create_subscription(Twist, CMD_VEL_TOPIC, self.cmd_vel_callback, 10)
-        ...
+        self.create_subscription(Odemetry, ODOM_TOPIC, self.odom_callback, 10)
+        self.create_subscription(LaserScan,SCAN_TOPIC,self.scan_callback,qos_profile_sensor_data)
+        self.create_subscription(LaserScan, SONAR_LEFT_TOPIC, self.sonar_left_callback,qos_profile_sensor_data)
+        self.create_subscription(LaserScan,SONAR_RIGHT_TOPIC, self.sonar_right_callback,qos_profile_sensor_data)
+        self.create_subscription(String, OBSTACLE_INFO_TOPIC, self.obstacle_info_callback,10)
+
+        #print latest info once every second
+        self.create_timer(1.0, self.print_status)
 
     #callbacks
     def cmd_vel_callback(self, msg):
         self.cmd_vel = msg
-        
-    ...
+    def odom_callback(self, msg):
+        self.odom = msg
+    def scan_callback(self, msg):
+        self.scan = msg
+    def sonar_left_callback(self, msg):
+        self.sonar_left = msg
+    def sonar_right_callback(self, msg):
+        self.sonar_right = msg
+    def obstacle_info_callback(self, msg):
+        self.obstacle_info = msg
 
     #turn a sensor LaserScan message to a readable distance text
     def format_distance(self, laser_scan):
@@ -79,18 +97,84 @@ class PrintValueNode(Node):
 
     #read obstacle status and navigation state from /obstacle_info
     def get_obstacle_status_and_state(self):
-        ...
+        if self.obstacle_info is None:
+            return "waiting for data", "Wating for data"
+        #get the text inside the ROS String message
+        text = self.obstacle_info.data.lower()
 
+        if "no obstacle" in text:
+            obstacle_status = "Not detected"
+        elif "obstacle detected" in text:
+            obstacle_status = "Detected"
+        else:
+            obstacle_status = "Unknown"
+
+        if "state:" in text:
+            navigation_state = (
+                text.split("State:",1)[1]
+                .strip()
+                .upper()
+            )
+        else:
+            navigation_state = "Not found in message"
+        return obstacle_status, navigation_state
+    #gather latest values and print them together
     def print_status(self):
-        ...
+        lines = ["--- Robot Telemetry ---"]
+        #display the movement command
+        if self.cmd_vel is None:
+            lines.append("Commanded velocity: waiting for data")
+        else:
+            lines.append(
+                "Commanded velocity: "
+                f"forward={self.cmd_vel.linear.x:.2f} m/s, "
+                f"sideways={self.cmd_vel.linear.y:.2f} m/s, "
+                f"angular={self.cmd_vel.angular.z:.2f} rad/s"
+            )
+        
+        #display the robot position
+        if self.odom is None:
+            lines.append("Robot posotion and heading: waiting for data")
+        else:
+            position = self.odom.pose.pose.posotion
+            orientation = self.odom.pose.pose.orientation
+            yaw = get_yaw_from_quaternion(orientation)
 
-def main():
-    rclpy.init()
+            lines.append(
+                "Robot position and heading: "
+                f"x={position.x:.2f} m, "
+                f"y={position.y:.2f} m, "
+                f"heading={math.degrees(yaw):.1f} degrees"
+            )
+        #display the nearest valid reading from each sensor
+        lines.append(f"Front Lidar: {self.format_distance(self.scan)}")
+        lines.append(
+            f"Left sensor: {self.format_distance(self.sonar_left)}"
+        )
+        lines.append(
+            f"Right sensor: {self.format_distance(self.sonar_right)}"
+        )
+
+        #get and display obstacle information and the navigation state
+        obstacle_status, navigation_state = (
+            self.get_obstacle_status_and_state()
+        )
+        lines.append(f"Obstacle: {obstacle_status}")
+        lines.append(f"Navigation state: {navigation_state}")
+        #print the complete update
+        self.get_logger().info("\n".join(lines))
+
+
+
+def main(args=None):
+    rclpy.init(args=args)
     node = PrintValueNode()
     rclpy.spin(node)
     node.destroy_node()
     rclpy.shutdown()
 
+if __name__ == "__main__":
+    main()
         
 
 
