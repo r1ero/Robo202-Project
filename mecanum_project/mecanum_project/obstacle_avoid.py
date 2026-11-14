@@ -414,9 +414,12 @@ def main(args=None):
         pass
 
     finally:
-        obj.stop_robot()
+        if rclpy.ok():
+            obj.stop_robot()
         obj.destroy_node()
-        rclpy.shutdown()
+
+        if rclpy.ok():
+            rclpy.shutdown()
 
 if __name__ == '__main__':
     main()

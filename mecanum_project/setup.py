@@ -24,7 +24,8 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'obstacle_avoid = mecanum_project.obstacle_avoid:main'
+            'obstacle_avoid = mecanum_project.obstacle_avoid:main',
+            'print_value = mecanum_project.print_value:main',
         ],
     },
 )

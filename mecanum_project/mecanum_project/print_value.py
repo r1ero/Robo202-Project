@@ -2,13 +2,11 @@
 import math
 import re
 import time
-
 import rclpy
-from rclpy.node import node
 from rclpy.node import Node
 
 from geometry_msgs.msg import Twist
-from nav_msgs.msg import Odemetry
+from nav_msgs.msg import Odometry
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
 
