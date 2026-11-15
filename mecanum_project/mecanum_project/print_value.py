@@ -61,10 +61,10 @@ class PrintValueNode(Node):
 
         #connect each topic to a callback
         self.create_subscription(Twist, CMD_VEL_TOPIC, self.cmd_vel_callback, 10)
-        self.create_subscription(Odemetry, ODOM_TOPIC, self.odom_callback, 10)
-        self.create_subscription(LaserScan,SCAN_TOPIC,self.scan_callback,qos_profile_sensor_data)
-        self.create_subscription(LaserScan, SONAR_LEFT_TOPIC, self.sonar_left_callback,qos_profile_sensor_data)
-        self.create_subscription(LaserScan,SONAR_RIGHT_TOPIC, self.sonar_right_callback,qos_profile_sensor_data)
+        self.create_subscription(Odometry, ODOM_TOPIC, self.odom_callback, 10)
+        self.create_subscription(LaserScan,SCAN_TOPIC,self.scan_callback,10)
+        self.create_subscription(LaserScan, SONAR_LEFT_TOPIC, self.sonar_left_callback,10)
+        self.create_subscription(LaserScan,SONAR_RIGHT_TOPIC, self.sonar_right_callback,10)
         self.create_subscription(String, OBSTACLE_INFO_TOPIC, self.obstacle_info_callback,10)
 
         #print latest info once every second
