@@ -1,34 +1,89 @@
 import os
 
 from ament_index_python.packages import get_package_share_directory
-from launch import LaunchDesciption
+from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription
-from launch.launch_description_sources import PythonLaunchDesciptionSource
+from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 
+
 def generate_launch_description():
-    #find the installed folders for the project and Gazebo packages
+    # Find the installed project and Gazebo folders.
     project_share = get_package_share_directory("mecanum_project")
     gazebo_share = get_package_share_directory("ros_gz_sim")
-    #find the world and gazebo launch files
-    world_file = os.path.join(project_share, "world", "world.sdf")
-    gazebo_launch = os.path.join(gazebo_share, "launch", "gz_sim.launch.py")
-    #start gazebo
+
+    # Find the world and robot files.
+    world_file = os.path.join(project_share, "worlds", "world.sdf")
+    urdf_file = os.path.join(project_share, "urdf", "robot.urdf")
+
+    # Read the URDF for robot_state_publisher and Gazebo's spawn command.
+    with open(urdf_file, "r") as file:
+        robot_description = file.read()
+
+    # Start Gazebo with the project world.
+    gazebo_launch_file = os.path.join(
+        gazebo_share, "launch", "gz_sim.launch.py"
+    )
     start_gazebo = IncludeLaunchDescription(
-        PythonLaunchDesciptionSource(gazebo_launch),
+        PythonLaunchDescriptionSource(gazebo_launch_file),
         launch_arguments={
-            "gz_args": f"-r {world_file}", #load the world at world_file
+            "gz_args": f"-r {world_file}",
         }.items(),
     )
 
-    start_navigation = Node(
+    # Publish the robot description to ROS.
+    robot_state_publisher_node = Node(
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        name="robot_state_publisher",
+        output="screen",
+        parameters=[{"robot_description": robot_description}],
+    )
+
+    # Spawn the robot at the project's starting x and y coordinates.
+    spawn_robot_node = Node(
+        package="ros_gz_sim",
+        executable="create",
+        name="spawn_mecanum_robot",
+        output="screen",
+        arguments=[
+            "-string",
+            robot_description,
+            "-name",
+            "mecanum_robot",
+            "--world",
+            "robo_world",
+            "-x",
+            "0.0",
+            "-y",
+            "0.0",
+            "-z",
+            "0.05",
+        ],
+    )
+
+    # Bridge drive commands and odometry between ROS and Gazebo.
+    ros_gz_bridge_node = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        name="ros_gz_bridge",
+        output="screen",
+        arguments=[
+            "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
+            "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
+            # !!! Add /scan, /sonar_left, and /sonar_right
+        ],
+    )
+
+    # Start the navigation and telemetry nodes.
+    obstacle_avoid_node = Node(
         package="mecanum_project",
         executable="obstacle_avoid",
         name="obstacle_avoid",
         output="screen",
     )
 
-    start_telemetry = Node(
+    print_value_node = Node(
         package="mecanum_project",
         executable="print_value",
         name="print_value",
@@ -37,6 +92,9 @@ def generate_launch_description():
 
     return LaunchDescription([
         start_gazebo,
-        start_navigation,
-        start_telemetry,
+        robot_state_publisher_node,
+        spawn_robot_node,
+        ros_gz_bridge_node,
+        obstacle_avoid_node,
+        print_value_node,
     ])
