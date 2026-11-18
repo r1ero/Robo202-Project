@@ -69,12 +69,13 @@ def generate_launch_description():
         name="ros_gz_bridge",
         output="screen",
         arguments=[
-            "/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist",
-            "/odom@nav_msgs/msg/Odometry@gz.msgs.Odometry",
-            # !!! Add /scan, /sonar_left, and /sonar_right
+            "/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist",
+            "/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry",
+            "/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
+            "/sonar_left@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
+            "/sonar_right@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan",
         ],
     )
-
     # Start the navigation and telemetry nodes.
     obstacle_avoid_node = Node(
         package="mecanum_project",

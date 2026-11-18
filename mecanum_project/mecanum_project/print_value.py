@@ -45,6 +45,7 @@ def get_yaw_from_quaternion(orientation):
     sin_yaw = 2.0 * (w*z + x*y)
     cos_yaw = 1.0 - 2.0 * (y*y + z*z)
     yaw = math.atan2(sin_yaw, cos_yaw)
+    return yaw
 
 
 
@@ -111,7 +112,7 @@ class PrintValueNode(Node):
 
         if "state:" in text:
             navigation_state = (
-                text.split("State:",1)[1]
+                text.split("state:",1)[1]
                 .strip()
                 .upper()
             )
@@ -136,7 +137,7 @@ class PrintValueNode(Node):
         if self.odom is None:
             lines.append("Robot posotion and heading: waiting for data")
         else:
-            position = self.odom.pose.pose.posotion
+            position = self.odom.pose.pose.position
             orientation = self.odom.pose.pose.orientation
             yaw = get_yaw_from_quaternion(orientation)
 

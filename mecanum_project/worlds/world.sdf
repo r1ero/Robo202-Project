@@ -396,8 +396,8 @@
                 </visual>
             </link>
         </model>
-
-        <model name="Obs2">
+<!-- move yellow-->
+        <!-- <model name="Obs2">
             <static>true</static>
             <pose>3.65 4 0.3 0 0 0</pose>
             <link name="link">
@@ -412,7 +412,7 @@
                     </material>
                 </visual>
             </link>
-        </model>
+        </model> -->
 
         <model name="Obs3">
             <static>true</static>

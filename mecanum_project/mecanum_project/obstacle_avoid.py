@@ -15,7 +15,7 @@ class ObsAvoid(Node):
 
         #Robot's dimensions, speed, and safety parameters
         self.robot_length = 0.35
-        self.robot_width = 0.30
+        self.robot_width = 0.38 #changed it cuz wheels stuck out 
         self.forward_speed = 0.2
         self.sideways_speed = 0.1
         self.rotation_speed = 0.3
@@ -31,13 +31,9 @@ class ObsAvoid(Node):
         self.goal_tolerance = 0.25
 
         #The route
-        #Note to me: I will test
+        #Note to me: I will test #I fixed them -maryam
         self.waypoints = [
-            (2.0, 0.0),
-            (2.0, 2.0),
-            (4.0, 2.0),
-            (4.0, 4.0),
-            (4.0, 6.0),
+            (4.0, 0.0),
             (4.0, 8.0),
             (0.0, 8.0),
         ]
@@ -64,7 +60,7 @@ class ObsAvoid(Node):
         self.strafe_start = None
         self.pass_start = None
         self.strafe_distance = 0.35
-        self.pass_distance = 1.0
+        self.pass_distance = 1.8 #changed so it fully pass the obstical -maryam
 
         #Subscriptions
         #subscribe to Lidar sensor
@@ -328,7 +324,7 @@ class ObsAvoid(Node):
                 )
 
         elif self.state == "PASS":
-            if self.front < self.min_dist:
+            if self.front < 0.3:  #self.min_dist changed to 0.3 or add a func that gets distance
                 self.state = "BLOCKED"
 
             elif (
