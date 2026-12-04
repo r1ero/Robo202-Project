@@ -247,6 +247,13 @@ class ObsAvoid(Node):
  
         if self.front < self.min_dist:
             self.move()
+
+            # NEW: all obstacles passed and a wall ahead = end of the course
+            if self.obstacles_passed >= self.total_obstacles:
+                self.state="GOAL"
+                self.get_logger().info("Goal reached. Stopping.")
+                return
+
             # is a corner due? the counter decides
             if (self.corner_index < len(self.corner_after)
                     and self.obstacles_passed >= self.corner_after[self.corner_index]):
@@ -388,4 +395,3 @@ def main(args=None):
  
 if __name__ == "__main__" :
     main()
- 
